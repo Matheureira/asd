@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bravo Finance | Credit Recovery & Intermediation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary-red: #B91C1C; /* Bravo Red - Bold & Urgent */
+            --secondary-slate: #1E293B; /* Professional Dark Grey */
+            --bg-light: #F1F5F9;
+            --bg-white: #FFFFFF;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            
+            --font-head: 'Chivo', sans-serif;
+            --font-body: 'Work Sans', sans-serif;
+            
+            --container-width: 1200px;
+            --section-padding: 90px 0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-head);
+            font-weight: 700;
+            color: var(--secondary-slate);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* =========================================
+           2. UTILITIES
+           ========================================= */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .text-center { text-align: center; }
+
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            display: block;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--primary-red);
+            color: var(--bg-white);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            border: 2px solid var(--primary-red);
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-red);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--bg-white);
+            color: var(--bg-white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-white);
+            color: var(--secondary-slate);
+        }
+
+        /* =========================================
+           3. HEADER
+           ========================================= */
+        header {
+            background-color: var(--bg-white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 1.8rem;
+            color: var(--secondary-slate);
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--primary-red);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--primary-red);
+        }
+
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--bg-white);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            color: var(--bg-white);
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            color: #CBD5E1;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* =========================================
+           5. ABOUT US
+           ========================================= */
+        .about {
+            padding: var(--section-padding);
+            background-color: var(--bg-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+        }
+
+        .stat-row {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .stat h3 {
+            color: var(--primary-red);
+            font-size: 2.5rem;
+            margin-bottom: 0;
+        }
+
+        .stat span {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: 4px;
+            box-shadow: 20px 20px 0 var(--primary-red);
+        }
+
+        /* =========================================
+           6. SERVICES
+           ========================================= */
+        .services {
+            padding: var(--section-padding);
+            background-color: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 40px;
+            border-left: 5px solid var(--secondary-slate);
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-left-color: var(--primary-red);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           7. ADVANTAGES
+           ========================================= */
+        .advantages {
+            padding: var(--section-padding);
+            background-color: var(--secondary-slate);
+            color: var(--bg-white);
+        }
+
+        .advantages .section-subtitle {
+            color: var(--primary-red);
+        }
+
+        .advantages h2 {
+            color: var(--bg-white);
+        }
+
+        .advantages p {
+            color: #94A3B8;
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .adv-item {
+            text-align: left;
+            padding: 30px;
+            background: rgba(255,255,255,0.03);
+            border-top: 2px solid var(--primary-red);
+        }
+
+        .adv-item h4 {
+            color: var(--bg-white);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           8. PROCESS
+           ========================================= */
+        .process {
+            padding: var(--section-padding);
+            background-color: var(--bg-white);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .step-num {
+            font-family: var(--font-head);
+            font-size: 3rem;
+            color: #E2E8F0;
+            font-weight: 900;
+            margin-bottom: -20px;
+            position: relative;
+            z-index: 0;
+        }
+
+        .step-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           9. CONTACT
+           ========================================= */
+        .contact {
+            padding: var(--section-padding);
+            background-color: var(--bg-light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: var(--bg-white);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .contact-info {
+            padding: 60px;
+            background-color: var(--secondary-slate);
+            color: var(--bg-white);
+        }
+
+        .contact-info h3 {
+            color: var(--bg-white);
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+        }
+
+        .info-item h5 {
+            color: var(--primary-red);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .info-item p {
+            font-size: 1.1rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .contact-form {
+            padding: 60px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #E2E8F0;
+            background: #FAFAFA;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary-red);
+            background: #fff;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* =========================================
+           10. FOOTER
+           ========================================= */
+        footer {
+            background-color: #0F172A;
+            color: #94A3B8;
+            padding: 60px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 3rem; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            .adv-grid, .process-steps { flex-direction: column; }
+            .nav-wrapper { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">BRAVO <span>FINANCE</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#about">The Agency</a></li>
+                    <li><a href="#services">Solutions</a></li>
+                    <li><a href="#advantages">Why Us</a></li>
+                    <li><a href="#process">Recovery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Decisive Action for <br>Financial Recovery</h1>
+            <p>Bravo Finance specializes in professional credit intermediation and asset recovery. We protect your cash flow with efficient, compliant, and results-driven strategies.</p>
+            <a href="#contact" class="btn">Start Recovery</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <span class="section-subtitle">Our Mission</span>
+                <h2 class="section-title">Agents of Financial Integrity</h2>
+                <p>Located in Barueri, Sao Paulo, BRAVO FINANCE AGENTE DE COBRANCA LTDA operates as a dedicated credit intermediation and collection agency. We are not just debt collectors; we are financial diplomats who bridge the gap between creditors and debtors.</p>
+                <p>Our core competency lies in "Activities Related to Credit Intermediation." We understand that unpaid invoices and stalled credit lines stifle business growth. Our mission is to restore liquidity to your operations through ethical, persistent, and legally sound recovery methods.</p>
+                <p>Whether you need assistance with deposit banking functions or complex debt restructuring negotiations, Bravo Finance acts with the urgency and professionalism your capital deserves.</p>
+                
+                <div class="stat-row">
+                    <div class="stat">
+                        <h3>100%</h3>
+                        <span>Compliance</span>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <span>Resolution Focus</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Financial Negotiation">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">What We Do</span>
+                <h2 class="section-title">Recovery Solutions</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">&#128203;</div> <h3>Debt Collection</h3>
+                    <p>We provide comprehensive collection services for overdue accounts. Our approach balances firmness with respect, maximizing recovery rates while preserving your brand reputation.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#129309;</div> <h3>Credit Intermediation</h3>
+                    <p>We facilitate agreements between lenders and borrowers. Whether restructuring existing loans or negotiating new terms, we ensure optimal outcomes for all parties involved.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#128181;</div> <h3>Financial Advisory</h3>
+                    <p>Our team offers insights into credit risk management and investment pools. We help you navigate the complex landscape of "Finance and Insurance" to secure your assets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages" class="advantages">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Why Bravo Finance</span>
+                <h2 class="section-title">The Authority in Credit</h2>
+            </div>
+
+            <div class="adv-grid">
+                <div class="adv-item">
+                    <h4>Strategic Location</h4>
+                    <p>Based in Barueri, a major financial hub of Sao Paulo, we are positioned at the center of Brazil's economic activity, giving us direct access to key financial institutions.</p>
+                </div>
+                <div class="adv-item">
+                    <h4>Compliance First</h4>
+                    <p>We operate strictly within the legal frameworks of credit intermediation. Our methods are transparent, documented, and fully audit-ready.</p>
+                </div>
+                <div class="adv-item">
+                    <h4>Proven Methodology</h4>
+                    <p>We utilize data-driven strategies to assess debtor solvency and tailor our recovery approach, ensuring the highest probability of success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">How We Work</span>
+                <h2 class="section-title">The Recovery Lifecycle</h2>
+            </div>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <h3>Audit</h3>
+                        <p>We analyze your accounts receivable portfolio to identify recoverable assets and assess risk levels.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <h3>Engagement</h3>
+                        <p>Our agents initiate contact using multi-channel communication strategies to establish dialogue and negotiation.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <h3>Resolution</h3>
+                        <p>We secure payment or structured settlement plans, restoring liquidity to your business operations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Get In Touch</span>
+                <h2 class="section-title">Secure Your Capital Today</h2>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Us</h3>
+                    <p>Let us handle your credit recovery so you can focus on your business.</p>
+                    
+                    <div class="info-item" style="margin-top: 40px;">
+                        <h5>Headquarters</h5>
+                        <p>BARUERI, SAO PAULO<br>Brazil</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <h5>Electronic Mail</h5>
+                        <p>info@bravofinanceagente.info</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h5>Industry</h5>
+                        <p>Credit Intermediation & Collection</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form action="#" method="POST">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <select>
+                            <option value="" disabled selected>Service Needed</option>
+                            <option value="Debt Collection">Debt Collection</option>
+                            <option value="Credit Intermediation">Credit Intermediation</option>
+                            <option value="Advisory">Financial Advisory</option>
+                        </select>
+                        <textarea placeholder="Describe your case..."></textarea>
+                        <button type="submit" class="btn">Submit Case</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BRAVO FINANCE AGENTE DE COBRANCA LTDA. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: #64748B;">Activities Related to Credit Intermediation</p>
+        </div>
+    </footer>
+
+</body>
+</html>
